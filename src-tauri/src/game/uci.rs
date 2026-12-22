@@ -1,5 +1,4 @@
 use super::Board;
-use super::PieceType;
 
 impl Board {
     pub fn play_uci_sequence(&mut self, moves: &str) -> Result<(), String> {
@@ -50,7 +49,8 @@ impl Board {
         //could also write 'a' as u8 | the difference is b'a' the compiler directly writes it as ascii, where as 'a' as u8 casts a char to u8
         let col = (file as u8).checked_sub(b'a')? as usize;
         //rank 1 is at row 7 (bottom), rank 8 is at row 0 (top)
-        let row = 8 - (rank as u8).checked_sub(b'0')? as usize;
+        let rank_number = (rank as u8).checked_sub(b'0')? as usize;
+        let row = 8usize.checked_sub(rank_number)?;
 
         if col > 7 || row > 7 {
             return None;
